@@ -12,7 +12,7 @@ provider "digitalocean" {
 }
 
 data "digitalocean_ssh_key" "default" {
-  name = "ssh-key"
+  name = "id_ed"
 }
 
 resource "digitalocean_vpc" "k8s_vpc" {
@@ -91,6 +91,11 @@ inbound_rule {
 inbound_rule {
     protocol         = "tcp"
     port_range       = "30000-32767"
+    source_addresses = ["0.0.0.0/0"]
+}
+
+inbound_rule {
+    protocol         = "icmp"
     source_addresses = ["0.0.0.0/0"]
 }
 
